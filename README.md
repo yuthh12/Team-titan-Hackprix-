@@ -1,160 +1,94 @@
-# 🛡️ LockShield
+# LockShield: Proactive AI-Powered Smart Security & Automated Edge-Defense Node
 
-### Detect. Defend. Protect. Before the Break-In Happens.
-
-LockShield is an AI-powered smart security system that proactively detects intrusion attempts, analyzes threats, captures evidence, and automatically responds before unauthorized entry occurs.
-
-Unlike traditional CCTV systems that only record incidents, LockShield combines IoT, Embedded Systems, and Artificial Intelligence to provide real-time threat detection and automated protection.
+A modular, AI-driven perimeter defense and access-control prototype engineered for proactive threat mitigation in smart city environments. It integrates real-time vibration tracking, hardware-isolated photo verification, and localized automated defense mechanisms into a unified edge system.
 
 ---
 
-## 🚨 Problem Statement
+## Project Overview
 
-Most security systems notify users after a break-in has already occurred. Traditional surveillance solutions provide recordings but lack intelligent threat assessment and automated response mechanisms.
+LockShield establishes an active monitoring state using a dual-stage architecture split between an ESP32 logic hub, an ESP32-CAM dedicated imaging peripheral, and a cloud-based AI analysis layer. 
 
-LockShield addresses this challenge by detecting suspicious door disturbances, analyzing threats using AI, and initiating protective actions before a break-in occurs.
-
----
-
-## 💡 Solution
-
-LockShield continuously monitors door vibrations using a vibration sensor connected to an ESP32.
-
-When suspicious activity is detected:
-
-1. Threat level is classified based on vibration patterns.
-2. ESP32-CAM captures real-time images.
-3. Images are analyzed using Google Gemini AI.
-4. Telegram alerts are sent with evidence and threat assessment.
-5. High-risk threats trigger automatic door locking and buzzer activation.
+The ecosystem consists of three foundational pipelines:
+1. **Perimeter Disturbance Monitoring (Vibration Sensor):** Continuous tracking of physical door vibrations to classify spatial anomalies and structural threats.
+2. **AI-Powered Threat Assessment (Google Gemini AI):** A cloud-assisted analytics pipeline that evaluates captured visual evidence to confirm active intrusion attempts.
+3. **Automated Defensive Execution (Door Lock + Buzzer):** A low-latency hardware-triggered response loop that drives a local audio deterrent and initiates physical locking states during high-risk scenarios.
 
 ---
 
-## ⚙️ System Workflow
+## System Architecture
+┌────────────────────────┐              ┌────────────────────────┐
+│         ESP32          │              │       ESP32-CAM        │
+│  (Central Logic Hub)   │              │  (Imaging Peripheral)  │
+├────────────────────────┤              ├────────────────────────┤
+│  • Vibration Tracking  │  ──────────► │  • Instant Photo Snap  │
+│  • State Classification│              │  • SD Card Logging     │
+└───────────┬────────────┘              └───────────┬────────────┘
+│                                       │
+▼ (Cloud Interface)                     ▼ (Visual Link)
+┌────────────────────────┐              ┌────────────────────────┐
+│    Flask / Python      │◄─────────────────────┘   Google Gemini AI     │
+│   (Telegram Bot API)   │────────────► (Threat Analysis Loop)   │
+└───────────┬────────────┘              └────────────────────────┘
+│
+▼ (High Threat Feedback)
+┌────────────────────────┐
+│ Local Defense System   │──► Automated Door Lock & Active Piezo Buzzer
+└────────────────────────┘
+### 1. Perimeter Disturbance Pipeline (Vibration Sensor)
+* **Hardware:** Digital/Analog Vibration Sensor, ESP32 Hub.
+* **Pipeline Flow:** The sensor continuously monitors structural assets for kinetic variances. Upon physical impact, data streams pass directly into the ESP32 where threat levels are algorithmically classified based on vibration patterns, successfully filtering transient noise from intentional intrusion attempts.
 
-Door Disturbance
+### 2. AI-Powered Analysis & Alert Pipeline (ESP32-CAM + Gemini AI)
+* **Hardware:** ESP32-CAM Module, SD Card Storage, Flask Web Framework.
+* **Pipeline Flow:** Once a vibration pattern passes threshold bounds, the ESP32 activates the ESP32-CAM to execute an instant frame-capture sequence, logging the image to local storage. This image payload is routed via a Flask backend to the Google Gemini AI model for advanced contextual threat assessment. Verified threats trigger real-time notification alerts sent directly to the owner via the Telegram Bot API.
 
-↓
-
-Vibration Detection
-
-↓
-
-Threat Classification
-
-↓
-
-ESP32-CAM Image Capture
-
-↓
-
-Local Storage
-
-↓
-
-Gemini AI Analysis
-
-↓
-
-Telegram Alert
-
-↓
-
-Owner Notification
-
-
-High Threat
-
-↓
-
-Door Lock Activation
-
-↓
-
-Buzzer Alert
-
+### 3. Automated Defensive Execution Pipeline (Lock + Piezo)
+* **Hardware:** Electronic Door Lock Mechanism, Active Piezo Buzzer.
+* **Pipeline Flow:** If the cloud evaluation or local pattern matching confirms a high-risk security breach, the central ESP32 drops into an emergency defense state. It fires a low-latency electrical pulse to engage the physical door lock mechanism, while a parallel frequency loop drives the local buzzer to act as an immediate auditory intrusion deterrent.
 
 ---
 
-## 🔧 Technology Stack
+## Repository File Structure
 
-### Hardware
-
-* ESP32
-* ESP32-CAM
-* Vibration Sensor
-* Door Lock Mechanism
-* Buzzer
-* SD Card
-
-### Software
-
-* Python
-* Embedded C
-* Flask
-* Google Gemini AI
-* Telegram Bot API
+| File Name / Path | Placement / Environment | Functional Purpose |
+| :--- | :--- | :--- |
+| `firmware/` | ESP32 / Embedded C | Orchestrates peripheral sensor monitoring, local state engines, and camera triggering events. |
+| `server/` | Python / Flask | Manages incoming image payloads, routes queries to the Gemini AI endpoint, and fires Telegram Bot alerts. |
 
 ---
 
-## ✨ Key Features
+## Technical Specifications & Features
 
-* Multi-Level Threat Detection
-* Real-Time Image Capture
-* AI-Powered Threat Assessment
-* Instant Telegram Alerts
-* Automatic Door Locking
-* Buzzer-Based Intrusion Deterrence
-* Low-Cost IoT Architecture
-* Smart Home Ready
+### System Configurations
+* **Core Microcontrollers:** ESP32 (Logic Core) & ESP32-CAM (Imaging Node)
+* **Local Caching:** On-board SD Card interface for hardware-isolated evidence logging.
+* **AI Analysis Frame:** Cloud-assisted Google Gemini API integration for visual threat verification.
 
----
-
-## 📱 Applications
-
-* Homes
-* Apartments
-* Villas
-* Offices
-* Warehouses
-* Gated Communities
-* Smart City Security Systems
+### Key Capabilities
+* **Proactive Interception:** Shifting standard security from passive recording to active automated defense.
+* **Multi-Level Threat Classification:** Pattern-based vibration monitoring prevents false positives.
+* **Smart Home Ready Architecture:** Modular low-cost design optimized for seamless deployment across smart cities, offices, and residential environments.
 
 ---
 
-## 🚀 Future Scope
+## System Roadmap
 
-* Mobile Application
-* Cloud Dashboard
-* Face Recognition
-* Multi-Sensor Fusion
-* Police/Emergency Integration
-* Smart City Deployment
+### Current Features
+* Automated multi-level structural vibration classification.
+* Zero-latency hardware-triggered edge image capture.
+* AI-assisted contextual image understanding and threat assessment.
+* Instant Telegram communication network with attached photographic evidence.
+* Automated physical lock activation and acoustic deterrence loops.
 
----
-
-## 🏆 Innovation
-
-Traditional security systems focus on surveillance.
-
-LockShield focuses on prevention.
-
-By combining vibration-based intrusion detection, AI-powered image understanding, evidence collection, real-time alerts, and automated defensive actions, LockShield transforms passive surveillance into proactive protection.
+### Future Milestones
+* **Multi-Sensor Fusion:** Integrate localized passive infrared and ultrasonic arrays to expand structural field metrics.
+* **Local Facial Verification:** Implement edge-based facial recognition to bypass cloud latency for recognized residents.
+* **Emergency Infrastructure Mesh:** Build out structural communication lines to route verified breach warnings to local law enforcement dashboards automatically.
 
 ---
 
-## 👥 Team
+## Project Metadata
 
-Team Name: [Your Team Name]
-
-Members:
-
-* Yuthika Kanthi
-* Vinay Patkari
-* Anushka Bodapatla
-
----
-
-## 📜 License
-
-This project was developed as part of HackPrix 2026.
+* **Event:** HackPrix 2026
+* **Team:** TechTitans
+* **Members:** Yuthika Kanthi, Vinay Patkari, Anushka Bodapatla
